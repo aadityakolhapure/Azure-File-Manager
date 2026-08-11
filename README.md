@@ -212,10 +212,10 @@ The project will be expanded to cover additional Azure Storage services.
 * [x] Create Container
 * [x] List Containers
 * [x] Delete Container
-* [ ] Upload Blob
-* [ ] List Blobs
-* [ ] Download Blob
-* [ ] Delete Blob
+* [x] Upload Blob
+* [x] List Blobs
+* [x] Download Blob
+* [x] Delete Blob
 
 ### Queue Storage
 
