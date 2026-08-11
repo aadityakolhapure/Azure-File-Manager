@@ -1,0 +1,100 @@
+﻿@model List<AzureFileManager.Models.ContainerModel>
+
+<div class="container mt-4">
+
+    <div class="row mb-3">
+
+        <div class="col-md-8">
+            <h2 class="text-primary">Azure Blob Containers</h2>
+            <p class="text-muted">Manage your Azure Blob Storage Containers</p>
+        </div>
+
+        <div class="col-md-4 text-end">
+            <h5>
+                <span class="badge bg-success">
+                    Total Containers : @Model.Count
+                </span>
+            </h5>
+        </div>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <table class="table table-bordered table-hover shadow-sm">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>Sr No.</th>
+                <th>Container Name</th>
+                <th class="text-center">Files</th>
+                <th class="text-center">Delete</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @{
+                int count = 1;
+            }
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@count</td>
+
+                    <td>
+                        <i class="bi bi-folder-fill text-warning"></i>
+                        <strong>@item.ContainerName</strong>
+                    </td>
+
+                    <td class="text-center">
+
+                        <a asp-action="File"
+                           asp-route-id="@item.ContainerName"
+                           class="btn btn-primary btn-sm">
+
+                            View Files
+
+                        </a>
+
+                    </td>
+
+                    <td class="text-center">
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.ContainerName"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to delete this container?')">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                count++;
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
